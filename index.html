@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scarlett He · AI business development</title>
+<meta name="description" content="Scarlett (Sijia) He: data science graduate from UCL and LSE, connecting AI with the people and businesses who need it.">
+<meta property="og:title" content="Scarlett He · AI business development">
+<meta property="og:description" content="I connect AI with the people and businesses who need it.">
+<meta property="og:image" content="assets/portrait.jpg">
+<link rel="icon" href="assets/memoji-wave.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Seabass Standin';src:url(fonts/archivo.woff2) format('woff2');font-weight:400 800;font-stretch:62% 125%}
+:root{--aqua:#85D0D1;--lagoon:#0E4D5C;--shallow:#1F7F89;--sun:#FFD27A;--coral:#F4A28C;--sand:#FBF8F1;--foam:#EAF7F7;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--aqua);scroll-behavior:smooth}
+body{background:var(--aqua);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+body{font-family:'Seabass Standin',system-ui,sans-serif;font-stretch:125%;color:var(--lagoon);cursor:none;-webkit-font-smoothing:antialiased}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#scroller{position:relative;z-index:1;width:100%;overflow-x:clip}
+section{position:relative;width:100%}
+.wrap{width:min(1152px,calc(100% - 64px));margin:0 auto;position:relative}
+/* nav */
+#nav{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:32px;padding:8px 8px 8px 24px;border-radius:9999px;background:rgba(251,248,241,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.6);font-size:14px;font-weight:600}
+#nav .logo{font-weight:800;letter-spacing:-.01em}
+#nav .links{display:flex;gap:24px;opacity:.8}
+#nav .cta{background:var(--lagoon);color:var(--sand);padding:8px 16px;border-radius:9999px}
+/* cursor */
+#cur{position:fixed;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid rgba(255,255,255,.9);z-index:50;pointer-events:none;box-shadow:0 0 0 1px rgba(14,77,92,.25)}
+#cdot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--sun);z-index:51;pointer-events:none;box-shadow:0 0 0 1px rgba(14,77,92,.4)}
+#curLabel{position:fixed;left:0;top:0;z-index:52;pointer-events:none;font-size:12px;font-weight:700;color:var(--lagoon);opacity:0;white-space:nowrap}
+/* hero */
+#hero{height:760px}
+#hero .wrap{display:flex;align-items:center;height:760px;gap:64px}
+.heroText{flex:1;min-width:0;position:relative;z-index:3}
+h1{font-size:60px;line-height:1.05;font-weight:750;letter-spacing:-.03em;max-width:680px}
+h1 .w{display:inline-block;margin-right:.22em;background:linear-gradient(180deg,#0E4D5C,#1F7F89);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.sub{font-size:18px;line-height:1.5;margin-top:24px;max-width:520px;font-weight:500;opacity:0}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:32px;background:var(--lagoon);color:var(--sand);font-weight:700;font-size:16px;padding:16px 24px;border-radius:9999px;opacity:0}
+.portraitWrap{perspective:1000px;position:relative;z-index:3}
+.portrait{width:400px;height:520px;border-radius:32px;position:relative;overflow:hidden;transform-style:preserve-3d;box-shadow:0 40px 80px rgba(14,77,92,.35);background:var(--aqua)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait .lens{position:absolute;inset:0;background:var(--sun);clip-path:circle(0px at 50% 50%)}
+.portrait .lens img{object-fit:contain;padding:64px 48px 0}
+.portrait .ring{position:absolute;left:0;top:0;width:0;height:0;border-radius:50%;border:3px solid rgba(255,255,255,.95);pointer-events:none}
+.portrait .glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light}
+.tag{position:absolute;z-index:4;background:var(--sand);border-radius:9999px;padding:8px 16px;font-size:14px;font-weight:700;box-shadow:0 12px 24px rgba(14,77,92,.2)}
+.pearl{position:absolute;left:0;top:0;border-radius:50%;z-index:2;pointer-events:none;
+ background:radial-gradient(circle at 32% 28%,#fff 0 8%,#fdf7ef 22%,#e9dfd6 52%,#bfd8d8 78%,#8fb9bb 100%);box-shadow:inset -6px -10px 18px rgba(14,77,92,.25),0 18px 30px rgba(14,77,92,.25)}
+.bubble{position:absolute;left:0;top:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.12);z-index:1;pointer-events:none}
+/* marquee */
+#marquee{height:260px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.row{white-space:nowrap;font-size:96px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.row span{display:inline-block;margin-right:48px}
+.row.a{color:var(--lagoon)}
+.row.b{color:transparent;-webkit-text-stroke:2px var(--lagoon)}
+.row .sunw{color:var(--coral);-webkit-text-stroke:0}
+/* tagline */
+#tagline{height:900px}
+#tagline .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+#tagline p{font-size:72px;font-weight:750;line-height:1.15;letter-spacing:-.03em;color:var(--lagoon);max-width:1000px}
+#tagline .tw{display:inline-block;margin-right:.24em;opacity:.18}
+#tagline .tw.hl{box-shadow:inset 0 -.32em 0 var(--sun)}
+/* dive */
+#dive{height:1900px}
+#dive h2,#work h2,#life h2{font-size:48px;font-weight:750;letter-spacing:-.03em;color:var(--sand)}
+.diveHead{padding-top:40px}
+.exp{position:absolute;width:min(520px,48%);border-radius:24px;padding:32px;background:rgba(251,248,241,.92);box-shadow:0 30px 60px rgba(2,30,40,.35)}
+.exp .when{font-size:14px;font-weight:700;color:var(--shallow)}
+.exp h3{font-size:24px;font-weight:750;margin-top:8px;letter-spacing:-.01em}
+.exp .role{font-size:16px;font-weight:600;margin-top:4px;opacity:.75}
+.exp p{font-size:16px;line-height:1.5;margin-top:16px}
+.exp .depth{position:absolute;right:24px;top:24px;font-size:12px;font-weight:800;background:var(--foam);padding:4px 12px;border-radius:9999px}
+#gauge{position:fixed;right:32px;top:50%;height:360px;margin-top:-180px;width:56px;z-index:10;opacity:0;pointer-events:none}
+#gauge .track{position:absolute;left:40px;top:0;bottom:0;width:3px;border-radius:2px;background:rgba(251,248,241,.3)}
+#gauge .fill{position:absolute;left:40px;top:0;width:3px;border-radius:2px;background:var(--sun);height:0}
+#gauge .read{position:absolute;left:14px;top:0;width:56px;text-align:center;font-size:12px;font-weight:800;color:var(--lagoon);background:var(--sun);border-radius:9999px;padding:4px 0;margin-top:-12px}
+#gauge .tick{display:none;position:absolute;left:-40px;width:70px;text-align:right;white-space:nowrap;font-size:12px;font-weight:700;color:rgba(251,248,241,.7);margin-top:-8px}
+/* work */
+#work{height:900px}
+.cards{display:flex;gap:32px;margin-top:48px;perspective:1200px}
+.card{flex:1;min-width:0;height:460px;border-radius:24px;position:relative;overflow:hidden;transform-style:preserve-3d;box-shadow:0 30px 60px rgba(2,30,40,.4)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .shade{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(0deg,rgba(14,77,92,.95),rgba(14,77,92,0))}
+.card .txt{position:absolute;left:24px;right:24px;bottom:24px;color:var(--sand)}
+.card .txt b{display:block;font-size:24px;font-weight:750;letter-spacing:-.01em}
+.card .txt span{display:block;font-size:14px;font-weight:600;margin-top:8px;opacity:.85}
+.card .num{position:absolute;top:20px;left:24px;font-size:48px;font-weight:800;color:var(--sun)}
+.card .glare{position:absolute;inset:0;pointer-events:none;opacity:0}
+/* life */
+#life{height:1000px}
+.hobbies{display:flex;gap:24px;margin-top:48px}
+.hob{flex:1;min-width:0;height:300px;border-radius:24px;background:var(--sand);position:relative;overflow:hidden;box-shadow:0 24px 48px rgba(2,30,40,.35)}
+.hob .bgc{position:absolute;inset:0;transform-origin:50% 100%}
+.hob img{position:absolute;left:50%;bottom:56px;height:170px;transform:translateX(-50%)}
+.hob .lbl{position:absolute;left:0;right:0;bottom:20px;text-align:center;font-size:18px;font-weight:750}
+.collage{position:relative;height:420px;margin-top:40px}
+.photo{position:absolute;width:17.4%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:6px solid var(--sand);box-shadow:0 24px 48px rgba(2,30,40,.4)}
+.photo img{width:100%;height:100%;object-fit:cover}
+/* contact */
+#contact{height:820px}
+#contact .wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:720px;text-align:center}
+#contact h2{font-size:96px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--sand)}
+#contact h2 em{font-style:normal;color:var(--sun)}
+#magnet{margin-top:48px;width:180px;height:180px;border-radius:50%;background:var(--sun);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:var(--lagoon);box-shadow:0 30px 60px rgba(2,30,40,.4)}
+.foot{margin-top:48px;color:var(--sand);font-size:14px;font-weight:600;opacity:.8}.foot a{text-decoration:underline}
+#chip{display:none;position:fixed;right:24px;bottom:24px;z-index:30;background:rgba(14,77,92,.85);color:var(--sand);font-size:12px;font-weight:600;padding:8px 16px;border-radius:9999px;backdrop-filter:blur(8px)}
+
+@media (hover:none),(pointer:coarse){body{cursor:auto}#cur,#cdot,#curLabel{display:none}}
+@media (max-width:860px){
+ #nav{top:12px;gap:16px;padding:6px 6px 6px 16px;font-size:12px;width:calc(100% - 24px);justify-content:space-between}
+ #nav .links{gap:12px}
+ .wrap{width:calc(100% - 40px)}
+ #hero{height:auto;padding:96px 0 48px}
+ #hero .wrap{flex-direction:column;height:auto;gap:40px;align-items:flex-start}
+ h1{font-size:36px}
+ .sub{font-size:16px}
+ .portraitWrap{align-self:center}
+ .portrait{width:min(300px,78vw);height:min(390px,101vw)}
+ .tag{font-size:12px;padding:6px 12px}
+ #tag1{left:-12px!important}#tag2{right:-12px!important}
+ #marquee{height:160px}.row{font-size:48px}.row span{margin-right:24px}
+ #tagline{height:120vh}#tagline p{font-size:36px}
+ #dive{height:auto;padding-bottom:64px}
+ .exp{position:relative;left:auto!important;right:auto!important;top:auto!important;width:100%;margin-top:24px;padding:24px}
+ .exp .depth{position:static;display:inline-block;margin-bottom:8px}
+ #dive h2,#work h2,#life h2{font-size:30px}
+ #work{height:auto;padding:64px 0}
+ .cards{flex-direction:column;gap:20px;margin-top:24px}.card{flex:none;height:340px}
+ #life{height:auto;padding:64px 0}
+ .hobbies{flex-wrap:wrap;gap:12px;margin-top:24px}.hob{flex:1 1 calc(50% - 6px);height:220px}.hob img{height:120px;bottom:48px}.hob .lbl{font-size:16px}
+ .collage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+ .photo{position:relative;left:auto!important;top:auto!important;width:100%}
+ #contact{height:auto;padding:96px 0}#contact .wrap{height:auto}#contact h2{font-size:48px}#magnet{width:140px;height:140px;font-size:16px}
+ #gauge{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="nav"><a class="logo" href="#hero">Scarlett He</a><span class="links"><a href="#dive">Story</a><a href="#work">Work</a><a href="#life">Life</a></span><a class="cta" href="https://www.linkedin.com/in/sijia-he-a33374254" target="_blank" rel="noopener">Let's talk</a></div>
+<div id="gauge"><div class="track"></div><div class="fill"></div>
+ <div class="tick" style="top:0">0 m</div><div class="tick" style="top:33%">12 m</div><div class="tick" style="top:66%">24 m</div><div class="tick" style="top:100%">36 m</div>
+ <div class="read">0 m</div></div>
+<div id="chip">Font preview: expanded stand-in for Seabass Variable</div>
+
+<div id="scroller">
+ <section id="hero">
+  <div class="wrap">
+   <div class="heroText">
+    <h1 id="h1">I connect AI with the people and businesses who need it</h1>
+    <p class="sub" id="sub">Data science graduate from UCL and LSE, moving into AI business development. I turn clever models into deals, products and partnerships.</p>
+    <a class="btn" id="cta" href="#dive">See my story <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+   </div>
+   <div class="portraitWrap">
+    <div class="portrait" id="portrait">
+     <img src="assets/portrait.jpg" alt="">
+     <div class="lens" id="lens"><img src="assets/memoji-wave.png" alt=""></div>
+     <div class="ring" id="ring"></div>
+     <div class="glare" id="pglare"></div>
+    </div>
+    <div class="tag" id="tag1" style="left:-40px;top:72px">ENFP · people person</div>
+    <div class="tag" id="tag2" style="right:-32px;bottom:88px">London · open to BD roles</div>
+   </div>
+  </div>
+ </section>
+
+ <section id="marquee">
+  <div class="row a" id="rowA"></div>
+  <div class="row b" id="rowB"></div>
+ </section>
+
+ <section id="tagline"><div class="stick" id="tagStick"><div class="wrap"><p id="tagP"></p></div></div></section>
+
+ <section id="dive">
+  <div class="wrap">
+   <div class="diveHead"><h2>Dive into my story</h2></div>
+   <div class="exp" style="left:0;top:180px"><span class="depth">Surface</span><div class="when">Sept 2026 to now</div><h3>Tech Mahindra Makers Lab</h3><div class="role">Business Development Intern</div><p>Shaping GenAI offers for UK insurers: a policy Q&amp;A assistant, a fine tuned small model and a benchmark that proves the value.</p></div>
+   <div class="exp" style="right:0;top:560px"><span class="depth">12 m</span><div class="when">Jun to Sept 2026</div><h3>Ki Insurance</h3><div class="role">Data science project, UCL x Industry</div><p>Scanned 500K+ records for anomalies and turned the findings into Tableau stories for Lloyd's syndicate stakeholders.</p></div>
+   <div class="exp" style="left:0;top:940px"><span class="depth">24 m</span><div class="when">2025</div><h3>AnyFeast</h3><div class="role">Team lead, Practera</div><p>Led a team of eight on market sizing and a vision model that lifted accuracy by 6%.</p></div>
+   <div class="exp" style="right:0;top:1320px"><span class="depth">36 m</span><div class="when">2023 to 2024</div><h3>PwC Deals and Yuantai Investment</h3><div class="role">Interns, London and Shanghai</div><p>Valuation models, due diligence, and presenting to senior managers.</p></div>
+  </div>
+ </section>
+
+ <section id="work">
+  <div class="wrap">
+   <h2>Selected work</h2>
+   <div class="cards">
+    <div class="card"><img src="assets/ocean-rays.jpg" alt=""><div class="shade"></div><div class="num">01</div><div class="txt"><b>Insurance AI assistant</b><span>RAG, QLoRA, 140 question benchmark</span></div><div class="glare"></div></div>
+    <div class="card"><img src="assets/ocean-jelly.jpg" alt=""><div class="shade"></div><div class="num">02</div><div class="txt"><b>Claims anomaly radar</b><span>500K+ records, Tableau stories</span></div><div class="glare"></div></div>
+    <div class="card"><img src="assets/ocean-pearls.jpg" alt=""><div class="shade"></div><div class="num">03</div><div class="txt"><b>Food market sizing</b><span>Team of 8, vision model +6%</span></div><div class="glare"></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="life">
+  <div class="wrap">
+   <h2>Life above water</h2>
+   <div class="hobbies">
+    <div class="hob" data-a="memoji-laptop" data-b="memoji-hearteyes" data-c="#FFD27A"><div class="bgc"></div><img class="ia" src="assets/memoji-laptop.png"><img class="ib" src="assets/memoji-hearteyes.png" style="opacity:0"><div class="lbl">Games</div></div>
+    <div class="hob" data-c="#F4A28C"><div class="bgc"></div><img class="ia" src="assets/memoji-heart.png"><img class="ib" src="assets/memoji-hearteyes.png" style="opacity:0"><div class="lbl">Dramas</div></div>
+    <div class="hob" data-c="#85D0D1"><div class="bgc"></div><img class="ia" src="assets/memoji-think.png"><img class="ib" src="assets/memoji-laptop.png" style="opacity:0"><div class="lbl">Writing</div></div>
+    <div class="hob" data-c="#FFD27A"><div class="bgc"></div><img class="ia" src="assets/memoji-wave.png"><img class="ib" src="assets/memoji-hi.png" style="opacity:0"><div class="lbl">Networking</div></div>
+   </div>
+   <div class="collage">
+    <div class="photo" style="left:3%;top:40px"><img src="assets/life-skyline.jpg"></div>
+    <div class="photo" style="left:28%;top:0"><img src="assets/life-museum.jpg"></div>
+    <div class="photo" style="left:53%;top:60px"><img src="assets/life-cameras.jpg"></div>
+    <div class="photo" style="left:79%;top:10px"><img src="assets/life-xmas.jpg"></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="contact"><div class="wrap"><h2>Let's make <em>waves</em><br>together</h2><a id="magnet" href="https://www.linkedin.com/in/sijia-he-a33374254" target="_blank" rel="noopener">Say hello</a><p class="foot">Find me on <a href="https://www.linkedin.com/in/sijia-he-a33374254" target="_blank" rel="noopener">LinkedIn</a> · London</p></div></section>
+</div>
+
+<div id="cur"></div><div id="cdot"></div><div id="curLabel"></div>
+
+<script>
+const MANUAL = location.hash.includes('manual');
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k;
+const ease=t=>1-Math.pow(1-clamp(t),3); // close to cubic-bezier(.22,1,.36,1)
+const W=()=>innerWidth, H=()=>innerHeight;
+const S={t:0,mx:W()*.7,my:H()*.5,cx:W()*.7,cy:H()*.5,sy:0,tsy:0,vel:0,rips:[],lastRip:0,lastMx:0,lastMy:0};
+
+/* ---------- WebGL water ---------- */
+const cv=$('#gl');let gl=null;try{gl=cv.getContext('webgl',{antialias:false,powerPreference:'low-power'})}catch(e){}
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;
+uniform vec2 R;uniform float T;uniform vec2 M;uniform float D;uniform vec4 rip[6];
+#define TAU 6.28318
+float caus(vec2 uv,float t){vec2 p=mod(uv*TAU,TAU)-250.;vec2 i=p;float c=1.,inten=.005;
+ for(int n=0;n<5;n++){float tt=t*(1.-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));
+ c+=1./length(vec2(p.x/(sin(i.x+tt)/inten),p.y/(cos(i.y+tt)/inten)));}
+ c/=5.;c=1.17-pow(c,1.4);return pow(abs(c),8.);}
+void main(){
+ vec2 uv=gl_FragCoord.xy/R;vec2 a=vec2(R.x/R.y,1.);vec2 p=uv*a;
+ vec2 off=vec2(0.);
+ for(int k=0;k<6;k++){vec4 r=rip[k];float age=T-r.z;if(age<0.||age>3.5)continue;
+  vec2 d=p-r.xy*a;float dist=length(d);float front=exp(-pow((dist-age*.32)*9.,2.));
+  float wave=sin(dist*46.-age*10.)*exp(-age*1.1)*r.w;off+=normalize(d+1e-4)*wave*front*.05;}
+ vec2 dm=p-M*a;float lm=length(dm);off-=dm*exp(-lm*lm*22.)*.12;
+ vec2 q=p+off;
+ float cs=caus(q*.85+vec2(0.,T*.015),T*.33)*.6+caus(q*1.25+vec2(.3,.1),T*.27+10.)*.4;
+ vec3 surf=vec3(.918,.969,.969),aqua=vec3(.522,.816,.820),mid=vec3(.122,.498,.537),deep=vec3(.055,.302,.361),abyss=vec3(.016,.13,.17);
+ float y=1.-uv.y;float dd=D*1.05+y*.22;
+ vec3 col=aqua;
+ col=mix(col,mid,smoothstep(.22,.55,dd));col=mix(col,deep,smoothstep(.5,.8,dd));col=mix(col,abyss,smoothstep(.85,1.2,dd));
+ col=mix(col,surf,(1.-smoothstep(0.,.55,y))*.55*(1.-smoothstep(0.,.25,D)));
+ float ang=(p.x-a.x*.62)/(y+.45);
+ float rays=(sin(ang*7.+T*.25)*.5+.5)*(sin(ang*19.-T*.4+1.)*.5+.5);rays=pow(rays,2.5)*smoothstep(1.1,0.,y)*(1.-D*.7);
+ col+=vec3(1.,.96,.82)*rays*.28;
+ col+=vec3(1.,.97,.86)*cs*(.6-D*.38)*(1.-y*.35);
+ col+=vec3(1.,.82,.48)*exp(-length(p-vec2(a.x*.8,1.08))*2.6)*(1.-D)*.45;
+ col+=vec3(.9,1.,1.)*exp(-lm*lm*40.)*.06;
+ col*=1.-.22*pow(length(uv-.5),2.);
+ gl_FragColor=vec4(col,1.);}`;
+let uR,uT,uM,uD,uRip;
+if(gl){
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n);uR=U('R');uT=U('T');uM=U('M');uD=U('D');uRip=U('rip');
+}
+const SCALE=MANUAL?0.6:(W()<860?0.5:0.75);
+function size(){if(!gl)return;cv.width=Math.round(W()*SCALE);cv.height=Math.round(H()*SCALE);gl.viewport(0,0,cv.width,cv.height)}size();addEventListener('resize',size);
+function ripple(x,y,s=1){S.rips.push([x/W(),1-y/H(),S.t,s]);if(S.rips.length>6)S.rips.shift()}
+window.ripple=ripple;
+
+/* ---------- content setup ---------- */
+const h1=$('#h1');h1.innerHTML=h1.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join('');
+const words=$$('#h1 .w');
+const mq='AI × Business × People × Partnerships × Growth × ';
+$('#rowA').innerHTML=Array(6).fill(mq.split(' ').map(w=>w==='×'?'<span class="sunw">✶</span>':`<span>${w}</span>`).join('')).join('');
+$('#rowB').innerHTML=Array(6).fill('<span>Sunshine</span><span class="sunw">✶</span><span>Ocean</span><span class="sunw">✶</span><span>Life</span><span class="sunw">✶</span>').join('');
+const tagWords='I turn complex AI into clear value and strangers into partners'.split(' ');
+$('#tagP').innerHTML=tagWords.map(w=>`<span class="tw${['value','partners'].includes(w)?' hl':''}">${w}</span>`).join('');
+const tws=$$('#tagP .tw');
+// pearls and bubbles in hero
+const hero=$('#hero');
+const pearls=[[90,560,46,.9],[560,120,26,.5],[700,640,64,1.2],[1180,140,34,.7],[1240,600,22,.4],[40,240,18,.3],[880,40,40,.8]].map(([x,y,r,z])=>{const e=document.createElement('div');e.className='pearl';e.style.width=e.style.height=r*2+'px';hero.appendChild(e);return{e,x,y,r,z}});
+const bubbles=Array.from({length:18},(_,i)=>{const e=document.createElement('div');e.className='bubble';const r=4+((i*37)%14);e.style.width=e.style.height=r+'px';hero.appendChild(e);return{e,x:(i*173)%1280,y:200+((i*311)%600),sp:30+((i*53)%50),ph:i}});
+const rowA=$('#rowA'),rowB=$('#rowB');let mA=0,mB=-800;
+const exps=$$('.exp'),cards=$$('.card'),hobs=$$('.hob'),photos=$$('.photo');
+hobs.forEach(h=>h.querySelector('.bgc').style.background=h.dataset.c);
+const cardState=cards.map(()=>({rx:0,ry:0,g:0,s:1})),hobState=hobs.map(()=>({h:0})),photoState=photos.map(()=>({h:0}));
+const P={rx:0,ry:0,lens:0,lx:200,ly:260};let mag={x:0,y:0};let curGrow=0;
+const scroller=$('#scroller');
+
+/* ---------- input ---------- */
+addEventListener('pointermove',e=>{S.mx=e.clientX;S.my=e.clientY});
+addEventListener('pointerdown',e=>{S.mx=e.clientX;S.my=e.clientY;ripple(e.clientX,e.clientY,1.4)});
+function maxScroll(){return Math.max(1,document.documentElement.scrollHeight-H())}
+window.scrollToY=y=>scrollTo(0,y);
+window.sectionTop=id=>$('#'+id).offsetTop;
+const inside=(r,x,y,pad=0)=>x>r.left-pad&&x<r.right+pad&&y>r.top-pad&&y<r.bottom+pad;
+
+/* ---------- frame ---------- */
+function frame(dt){
+ S.t+=dt;const t=S.t;const k=1-Math.pow(.001,dt); // smoothing
+ // smooth scroll (Lenis-like)
+ const prev=S.sy;S.sy=scrollY;S.vel=lerp(S.vel,(S.sy-prev)/Math.max(dt,1e-3),.3);
+ // cursor
+ S.cx=lerp(S.cx,S.mx,1-Math.pow(.00002,dt));S.cy=lerp(S.cy,S.my,1-Math.pow(.00002,dt));
+ const moved=Math.hypot(S.mx-S.lastMx,S.my-S.lastMy);
+ if(S.sy<500&&moved>60&&t-S.lastRip>.28){ripple(S.mx,S.my,.6);S.lastRip=t;S.lastMx=S.mx;S.lastMy=S.my}
+ // hero intro
+ words.forEach((w,i)=>{const p=ease((t-.2-i*.07)/.9);w.style.transform=`translate3d(0,${(1-p)*48}px,0) rotate(${(1-p)*4}deg)`;w.style.opacity=p});
+ const ps=ease((t-1.0)/.9);$('#sub').style.opacity=ps;$('#sub').style.transform=`translateY(${(1-ps)*24}px)`;
+ const pc=ease((t-1.2)/.9);$('#cta').style.opacity=pc;$('#cta').style.transform=`translateY(${(1-pc)*24}px)`;
+ const heroPar=S.sy;$('.heroText').style.transform=`translate3d(0,${heroPar*.35}px,0)`;$('.heroText').style.opacity=1-clamp(heroPar/600);
+ // portrait tilt + lens
+ const pEl=$('#portrait'),pr_=pEl.getBoundingClientRect();
+ const pin=inside(pr_,S.mx,S.my);const nx=(S.mx-(pr_.left+pr_.width/2))/W(),ny=(S.my-(pr_.top+pr_.height/2))/H();
+ const pIntro=ease((t-.5)/1.2);
+ P.rx=lerp(P.rx,-ny*18,k*.6);P.ry=lerp(P.ry,nx*22,k*.6);
+ pEl.style.transform=`translate3d(0,${(1-pIntro)*80+S.sy*.12}px,0) rotateX(${P.rx}deg) rotateY(${P.ry}deg) scale(${.92+.08*pIntro})`;pEl.style.opacity=pIntro;
+ P.lens=lerp(P.lens,pin?120:0,1-Math.pow(.0008,dt));P.lx=lerp(P.lx,S.mx-pr_.left,k);P.ly=lerp(P.ly,S.my-pr_.top,k);
+ $('#lens').style.clipPath=`circle(${P.lens}px at ${P.lx}px ${P.ly}px)`;
+ const ring=$('#ring');ring.style.width=ring.style.height=P.lens*2+'px';ring.style.transform=`translate(${P.lx-P.lens}px,${P.ly-P.lens}px)`;ring.style.opacity=P.lens>4?1:0;
+ $('#pglare').style.background=`radial-gradient(circle at ${50+P.ry*3}% ${50-P.rx*3}%,rgba(255,255,255,.6),rgba(255,255,255,0) 55%)`;
+ ['#tag1','#tag2'].forEach((s,i)=>{const p=ease((t-1.5-i*.2)/.8);$(s).style.transform=`translate3d(${nx*(i?-40:40)}px,${Math.sin(t*1.3+i*2)*8+(1-p)*30}px,40px)`;$(s).style.opacity=p});
+ // pearls + bubbles
+ pearls.forEach((p,i)=>{const dx=(S.mx/W()-.5)*-p.z*70,dy=(S.my/H()-.5)*-p.z*50+Math.sin(t*.9+i*1.7)*14-S.sy*p.z*.5;
+  const pi=ease((t-.4-i*.08)/1.2);p.e.style.transform=`translate3d(${p.x-p.r+dx}px,${p.y-p.r+dy}px,0) scale(${pi})`});
+ bubbles.forEach(b=>{let y=b.y-((t*b.sp)%900);if(y<-40)y+=900;const x=b.x+Math.sin(t*1.5+b.ph)*12+(S.mx/W()-.5)*-30;b.e.style.transform=`translate3d(${x}px,${y-S.sy*.3}px,0)`;b.e.style.opacity=.7*clamp((t-1)/1)});
+ // marquee, speed reacts to scroll velocity
+ const boost=clamp(Math.abs(S.vel)/6,0,260);mA-=(70+boost)*dt;mB+=(70+boost)*dt;
+ const rw=rowA.scrollWidth/6;if(mA<-rw)mA+=rw;if(mB>0)mB-=rw;
+ const skew=clamp(S.vel/80,-8,8);
+ rowA.style.transform=`translate3d(${mA}px,0,0) skewX(${-skew}deg)`;rowB.style.transform=`translate3d(${mB}px,0,0) skewX(${skew}deg)`;
+ // tagline: pinned and word reveal
+ const tg=$('#tagline'),tgTop=tg.offsetTop,tgP=clamp((S.sy-tgTop+300)/700);
+ tws.forEach((w,i)=>{const p=clamp(tgP*(tws.length+2)-i);w.style.opacity=.18+.82*p;w.style.transform=`translate3d(0,${(1-p)*12}px,0)`});
+ // dive: depth + cards
+ const dv=$('#dive'),dTop=dv.offsetTop;const depth=clamp(S.sy/maxScroll());
+ const gIn=clamp((S.sy-dTop+400)/200)*(1-clamp((S.sy-(dTop+dv.offsetHeight-300))/200));
+ $('#gauge').style.opacity=gIn;$('#gauge').style.transform=`translateX(${(1-gIn)*-40}px)`;
+ const dp=clamp((S.sy-dTop+200)/(dv.offsetHeight-300));
+ $('#gauge .fill').style.height=dp*100+'%';$('#gauge .read').style.top=dp*100+'%';$('#gauge .read').textContent=Math.round(dp*36)+' m';
+ exps.forEach((e,i)=>{const r=e.getBoundingClientRect();const p=ease(clamp((H()-r.top)/380));const side=i%2?1:-1;
+  e.style.transform=`translate3d(${side*(1-p)*120}px,${(1-p)*60}px,0) rotate(${side*(1-p)*-4}deg)`;e.style.opacity=p});
+ // work cards: 3D tilt + glare
+ cards.forEach((c,i)=>{const st=cardState[i];const r=c.getBoundingClientRect();const over=inside(r,S.mx,S.my);
+  const lx=(S.mx-r.left)/r.width,ly=(S.my-r.top)/r.height;
+  st.rx=lerp(st.rx,over?(ly-.5)*-22:0,k*.7);st.ry=lerp(st.ry,over?(lx-.5)*26:0,k*.7);st.g=lerp(st.g,over?1:0,k);st.s=lerp(st.s,over?1.04:1,k);
+  const enter=ease(clamp((H()-r.top-40)/420-i*.12));
+  c.style.transform=`translate3d(0,${(1-enter)*120}px,${st.g*40}px) rotateX(${st.rx}deg) rotateY(${st.ry}deg) scale(${st.s})`;c.style.opacity=enter;
+  const gl_=c.querySelector('.glare');gl_.style.opacity=st.g;gl_.style.background=`radial-gradient(circle at ${lx*100}% ${ly*100}%,rgba(255,255,255,.45),rgba(255,255,255,0) 50%)`;
+  c.querySelector('img').style.transform=`translate3d(${st.ry*-1.2}px,${st.rx*1.2}px,0) scale(1.12)`;
+  c.querySelector('.txt').style.transform=`translate3d(${st.ry*.6}px,${-st.rx*.6}px,0)`});
+ // life: memoji swap + collage
+ hobs.forEach((h,i)=>{const st=hobState[i];const r=h.getBoundingClientRect();const over=inside(r,S.mx,S.my);st.h=lerp(st.h,over?1:0,1-Math.pow(.0005,dt));
+  const enter=ease(clamp((H()-r.top-40)/380-i*.1));
+  h.style.transform=`translate3d(0,${(1-enter)*100-st.h*12}px,0) rotate(${(1-enter)*(i%2?3:-3)}deg)`;h.style.opacity=enter;
+  h.querySelector('.bgc').style.transform=`scaleY(${st.h})`;
+  const a=h.querySelector('.ia'),b=h.querySelector('.ib');
+  a.style.opacity=1-st.h;b.style.opacity=st.h;
+  const bounce=Math.sin(st.h*Math.PI)*.15;
+  a.style.transform=`translateX(-50%) scale(${1-st.h*.3}) rotate(${-st.h*20}deg)`;
+  b.style.transform=`translateX(-50%) scale(${.7+st.h*.3+bounce}) rotate(${(1-st.h)*20}deg)`});
+ photos.forEach((p,i)=>{const st=photoState[i];const r=p.getBoundingClientRect();const over=inside(r,S.mx,S.my);st.h=lerp(st.h,over?1:0,k);
+  const base=[-6,4,-3,7][i];const fy=Math.sin(t*.9+i*1.3)*10;const par=(r.top+r.height/2-H()/2)*[.08,-.06,.1,-.04][i];
+  p.style.transform=`translate3d(${(S.mx/W()-.5)*[-20,14,-26,18][i]}px,${fy+par-st.h*24}px,0) rotate(${base*(1-st.h)}deg) scale(${1+st.h*.12})`;p.style.zIndex=over?5:1});
+ // magnetic button
+ const mg=$('#magnet'),mr=mg.getBoundingClientRect();const mcx=mr.left+mr.width/2-mag.x,mcy=mr.top+mr.height/2-mag.y;
+ const md=Math.hypot(S.mx-mcx,S.my-mcy);const pull=md<220?1-md/220:0;
+ mag.x=lerp(mag.x,(S.mx-mcx)*.45*pull,k);mag.y=lerp(mag.y,(S.my-mcy)*.45*pull,k);
+ mg.style.transform=`translate3d(${mag.x}px,${mag.y}px,0) scale(${1+pull*.12})`;
+ // cursor
+ const hot=pin||cards.some((c,i)=>cardState[i].g>.5)||hobs.some((h,i)=>hobState[i].h>.5)||pull>.3;
+ curGrow=lerp(curGrow,hot?1:0,k);
+ $('#cur').style.transform=`translate3d(${S.cx}px,${S.cy}px,0) scale(${1+curGrow*.9})`;$('#cur').style.background=`rgba(255,210,122,${curGrow*.25})`;
+ $('#cdot').style.transform=`translate3d(${S.mx}px,${S.my}px,0)`;
+ const lbl=$('#curLabel');lbl.textContent=pin?'Say hi':(cards.some((c,i)=>cardState[i].g>.5)?'Open case':'');
+ lbl.style.opacity=curGrow*(lbl.textContent?1:0);lbl.style.transform=`translate3d(${S.cx+28}px,${S.cy+22}px,0)`;
+ // WebGL
+ if(!gl)return;
+ const rp=new Float32Array(24);S.rips.forEach((r,i)=>rp.set(r,i*4));for(let i=S.rips.length;i<6;i++)rp.set([0,0,-99,0],i*4);
+ gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,t);gl.uniform2f(uM,S.mx/W(),1-S.my/H());gl.uniform1f(uD,depth);gl.uniform4fv(uRip,rp);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+}
+window.frame=frame;window.S=S;
+if(!MANUAL){let last=performance.now();const loop=n=>{frame(Math.min(.05,(n-last)/1000));last=n;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+else frame(0);
+</script>
+</body>
+</html>
