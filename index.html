@@ -65,8 +65,10 @@ h2 .serif{letter-spacing:-.01em;color:var(--coral)}
 .name .he{font-style:italic;color:#E9634F}
 .aka{font-family:var(--hand);font-size:clamp(24px,2.2vw,30px);line-height:1;margin-top:6px;color:var(--ocean);opacity:.85}
 .aka b{font-weight:700;color:#E9634F;font-size:1.75em;margin-left:4px;display:inline-block;line-height:1}
-#hero .aka{margin-top:clamp(16px,1.8vw,26px);line-height:1.1}
-#hero .aka+.tagline{margin-top:16px}
+#hero .nameRow{display:flex;align-items:flex-end;flex-wrap:wrap;column-gap:clamp(14px,1.6vw,24px);row-gap:8px}
+#hero .aka{rotate:-10deg;translate:0 clamp(12px,1.4vw,20px);transform-origin:30% 100%;display:flex;flex-direction:column;align-items:flex-start;margin:0 0 .1em;line-height:1}
+#hero .aka span{margin-left:4px}
+#hero .aka b{margin:2px 0 0;font-size:clamp(40px,3.6vw,56px)}
 .loaded .name .w{opacity:1;transform:none}
 .loaded .name .w:nth-child(2){transition-delay:.15s}
 .tagline{font-size:clamp(22px,2.4vw,30px);line-height:1.25;font-weight:700;letter-spacing:-.02em;margin-top:24px;max-width:560px}
@@ -97,6 +99,15 @@ body.night .sig:hover{background-image:linear-gradient(100deg,var(--champ) 35%,#
 .frame .shine{position:absolute;inset:0;border-radius:36px;pointer-events:none;mix-blend-mode:soft-light}
 .sig{position:absolute;left:-18px;bottom:-26px;font-family:var(--hand);font-weight:700;font-size:44px;color:var(--ocean);transform:rotate(-6deg) translateZ(60px);clip-path:inset(0 100% 0 0);transition:clip-path 2.2s cubic-bezier(.5,0,.2,1) 1.2s;white-space:nowrap;text-shadow:0 2px 0 rgba(250,248,243,.6)}
 .loaded .sig{clip-path:inset(0 -10% 0 0)}
+.nick{font-weight:800;color:var(--midnight)}
+body.night .nick{color:#fff}
+.sig b{font-weight:700;color:#E9634F;margin-left:.55em}
+body.night .sig b{color:#FF9585}
+.sig:hover b,#hero .aka b:hover{background:linear-gradient(100deg,#E9634F 35%,#F4D795 50%,#E9634F 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.6s linear}
+body.night .sig:hover b,body.night #hero .aka b:hover{background-image:linear-gradient(100deg,#FF9585 35%,#fff 50%,#FF9585 65%)}
+#hero .aka b{cursor:default;clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.8s cubic-bezier(.5,0,.2,1) 1.4s}
+.loaded #hero .aka b{clip-path:inset(-20% -10% -20% 0)}
+@media (prefers-reduced-motion: reduce){#hero .aka b{clip-path:none;transition:none}}
 .pearl{position:absolute;left:0;top:0;z-index:1;border-radius:50%;pointer-events:none;overflow:hidden;
  background:radial-gradient(circle at 30% 24%,#fff 0 7%,rgba(255,255,255,.75) 11%,rgba(255,255,255,0) 22%),radial-gradient(circle at 70% 82%,rgba(85,200,197,.55),rgba(85,200,197,0) 38%),radial-gradient(circle at 50% 108%,rgba(110,90,110,.35),rgba(110,90,110,0) 46%),radial-gradient(circle at 40% 38%,#fffdf8 0,#f7efe6 34%,#efdcd8 58%,#d9d0e8 78%,#b8c9d2 100%);
  box-shadow:inset -3px -5px 10px rgba(60,50,80,.22),inset 2px 2px 6px rgba(255,255,255,.7),0 14px 22px rgba(6,28,48,.22),0 2px 4px rgba(6,28,48,.15)}
@@ -198,6 +209,14 @@ body.night .sig:hover{background-image:linear-gradient(100deg,var(--champ) 35%,#
 .proj p{font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .tags span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:9999px;background:rgba(197,244,239,.16)}
+.psub{font-family:var(--hand);font-size:26px;font-weight:700;line-height:1;color:#F4D795;margin-top:-2px}
+.songBtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.songBtns .btn{background:var(--ocean);color:var(--pearl);min-height:44px;padding:10px 18px;font-size:15px}.songBtns .btn.ghost{background:none;color:var(--ocean);border:1.5px solid currentColor}.songBtns .i{width:18px;height:18px}
+#songDock{position:fixed;left:20px;bottom:20px;z-index:60;width:min(340px,calc(100vw - 124px));padding:10px 10px 6px;border-radius:20px;opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+#songDock.show{opacity:1;transform:none}
+#songDock .sdHd{display:flex;align-items:center;justify-content:space-between;font-family:var(--hand);font-size:20px;font-weight:700;padding:0 4px 6px;color:var(--ocean)}
+#songDock .x{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ocean);color:var(--pearl)}#songDock .x .i{width:14px;height:14px}
+#songDock iframe{display:block;border-radius:12px;border:0}
+body.night #songDock .sdHd{color:var(--pearl)}
 .plinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .plinks a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:9999px;border:1px solid rgba(255,255,255,.35);font-size:14px;font-weight:700;transition:background .3s,transform .5s var(--ease)}
 .plinks a:hover{background:rgba(197,244,239,.16);transform:translateY(-2px)}
@@ -380,7 +399,7 @@ footer{padding:24px 0 40px;text-align:center;font-size:14px;font-weight:600;colo
 .treHead small{font-size:12px;font-weight:800;color:#1F7F89;letter-spacing:.06em;text-transform:uppercase}
 #modal .treHead h3{font-size:30px}
 .treText{margin-top:16px!important;font-size:17px}
-.treImg{display:block;width:100%;max-height:360px;object-fit:cover;object-position:50% 25%;border-radius:16px;margin-top:16px}
+.treImg{display:block;width:100%;max-height:360px;object-fit:cover;object-position:50% 40%;border-radius:16px;margin-top:16px}
 .treRow{display:flex;gap:10px;justify-content:center;margin-top:20px}
 .treRow span{width:34px;height:34px;opacity:.2;filter:grayscale(1)}.treRow span.on{opacity:1;filter:none}
 .treRow svg{width:100%;height:100%}
@@ -488,8 +507,8 @@ body.calm .reveal{transition-duration:.3s}
  <div class="wrap">
   <div>
    <div class="avail glass stag"><i></i>Open to AI business development roles</div>
-   <h1 class="name"><span class="w">Sijia</span> <span class="w he">He</span></h1>
-   <p class="aka stag d1">or simply <b>Scarlett</b></p>
+   <div class="nameRow"><h1 class="name"><span class="w">Sijia</span> <span class="w he">He</span></h1>
+   <p class="aka stag d1"><span>or simply</span><b>Scarlett</b></p></div>
    <p class="tagline stag d1">Where AI meets business and people</p>
    <p class="hsub stag d2">With a background in data science from UCL and LSE, I explore how AI can solve real business problems, create meaningful partnerships and bring new ideas to life.</p>
    <p class="loc stag d2"><svg class="i" viewBox="0 0 256 256" data-i="map-pin"></svg>London, UK</p>
@@ -498,7 +517,7 @@ body.calm .reveal{transition-duration:.3s}
   </div>
   <div class="frameWrap stag d2">
    <div class="frame glass" id="frame"><div class="ph"><img src="assets/portrait.jpg" alt="Portrait of Sijia (Scarlett) He"></div><div class="shine" id="shine"></div></div>
-   <div class="sig" aria-hidden="true">Sijia He</div>
+   <div class="sig" aria-hidden="true">Sijia He <b>Scarlett</b></div>
   </div>
  </div>
  <div class="diveCue stag d4"><div class="tube"><i></i></div>Scroll to dive</div>
@@ -509,7 +528,7 @@ body.calm .reveal{transition-duration:.3s}
   <div class="reveal"><div class="stack" id="stack"></div><div class="stackHint">swipe through my snapshots <button id="nextSnap">Next</button></div></div>
   <div class="reveal">
    <h2>Hello, I'm <span class="serif">Sijia</span></h2>
-   <p class="lead">You can also call me Scarlett. I'm happiest where AI meets people and business: understanding what a model can really do, then turning it into value a client can feel. I've studied and worked across London and Shanghai, and I love bringing people from different worlds together.</p>
+   <p class="lead">You can also call me <b class="nick">Scarlett</b>. I'm happiest where AI meets people and business: understanding what a model can really do, then turning it into value a client can feel. I've studied and worked across London and Shanghai, and I love bringing people from different worlds together.</p>
    <div class="traits"><span><b>✦</b> ENFP · The Campaigner</span><span>Connecting people</span><span>Cross cultural collaboration</span><span>People first mindset</span><span>Forever curious</span><span>English · Mandarin</span></div>
    <p class="lead2">Beyond work I led corporate relations for the PwC LEAP programme at LSE (100+ students) and external relations for the LSE China Development Society (10+ partners).</p>
   </div>
@@ -544,8 +563,8 @@ body.calm .reveal{transition-duration:.3s}
     <div class="body"><h3>Motor insurance AI assistant</h3><p>Policy Q&amp;A for UK motor insurance, plus Ministral 3B fine tuned with QLoRA on 1,988 verified examples and evaluated on 76 questions.</p><div class="tags"><span>RAG</span><span>QLoRA</span><span>SFT</span><span>Evaluation</span></div><p class="small">Preview uses sample answers for illustration.</p><div class="plinks"><a href="https://github.com/Peanut-butter116/uk-motor-insurance-dslm" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 256 256" data-i="github-logo"></svg>Code on GitHub</a><a href="https://peanut-butter116.github.io/insurance-dslm-demo/presentation-demo.html" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 256 256" data-i="play-circle"></svg>Live demo</a></div><button class="btn open" data-case="0">Open case study</button></div>
    </article>
    <article class="proj reveal" id="p1">
-    <div class="prev"><div class="prevLbl">Thesis preview · synthetic data</div><canvas id="radar"></canvas><button class="prevBtn" id="radarBtn">Run scan</button></div>
-    <div class="body"><h3>Master Thesis</h3><p>Finding hidden patterns in property insurance claims with Ki Insurance: 500K+ raw records processed and 10,499 claim events scanned for unusual subgroups.</p><div class="tags"><span>Poisson MDSS</span><span>UCL x Ki Insurance</span><span>Tableau</span></div><div class="plinks"><a href="assets/Master_Thesis_Sijia_He.pdf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 256 256" data-i="file-pdf"></svg>Read the thesis (PDF)</a></div><button class="btn open" data-case="1">Open case study</button></div>
+    <div class="prev"><div class="prevLbl">Thesis preview · illustrative data</div><canvas id="radar"></canvas><button class="prevBtn" id="radarBtn">Run scan</button></div>
+    <div class="body"><h3>Hidden patterns in insurance claims</h3><p class="psub">Master Thesis</p><p>A subgroup scanning approach for property insurance, with Ki Insurance: 500K+ raw records processed and 10,499 claim events scanned for unusual subgroups, such as convective storm claims in one western US region running far above their expected level.</p><div class="tags"><span>Poisson MDSS</span><span>UCL x Ki Insurance</span><span>Tableau</span></div><div class="plinks"><a href="assets/Master_Thesis_Sijia_He.pdf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 256 256" data-i="file-pdf"></svg>Read the thesis (PDF)</a></div><button class="btn open" data-case="1">Open case study</button></div>
    </article>
    <article class="proj reveal" id="p2">
     <div class="prev" id="food"><div class="prevLbl">Dish recognition · illustrative</div><div class="dishes"></div><div class="scanline"></div><button class="prevBtn" id="foodBtn">Recognise dishes</button></div>
@@ -681,7 +700,7 @@ const ART={
 };
 const CASES=[
  {t:'Motor insurance AI assistant',c:'UK motor insurers sit on long, dense policy wordings. Customers and staff need fast, trustworthy answers, and insurers need to know whether a small, affordable model can do the job before they invest.',d:'As an AI Researcher at Tech Mahindra Makers Lab I worked on a GenAI offer for insurance: shaping the use case, building the proof of concept and explaining it to clients.',a:['Retrieval augmented generation over UK motor insurance policies, so answers cite their source','QLoRA fine tuning of Ministral 3B on the D2000 dataset of 1,988 verified examples','A final evaluation set of 76 questions, comparing it with Qwen2.5 3B'],r:'A working assistant and an evaluation that lets a client compare cost and quality before committing.',l:[['Code on GitHub','https://github.com/Peanut-butter116/uk-motor-insurance-dslm','github-logo'],['Live demo','https://peanut-butter116.github.io/insurance-dslm-demo/presentation-demo.html','play-circle']]},
- {t:'Master Thesis',sub:'Finding Hidden Patterns in Property Insurance Claims: A Subgroup Scanning Approach. UCL MSc, in partnership with Ki Insurance.',c:'Ki Insurance wanted to spot unusual claim patterns early in a very large dataset, and explain them to underwriters who are not data scientists.',d:'In a UCL x Industry project I owned the anomaly scan and the storytelling.',a:['Processing 500K+ raw records','Poisson multidimensional subgroup scanning (Poisson MDSS) across 10,499 claim events','Tableau dashboards that turn unusual subgroups into plain English stories'],r:'False alerts held at 5.3% against a 5% target, and on unseen 2022 to 2024 claims, 5 of 12 test windows stayed significant after correction. Findings presented to Lloyd\'s syndicate stakeholders.',l:[['Read the thesis (PDF)','assets/Master_Thesis_Sijia_He.pdf','file-pdf']]},
+ {t:'Hidden patterns in insurance claims',sub:'Master Thesis · UCL MSc Data Science and Machine Learning, in partnership with Ki Insurance. Full title: Finding Hidden Patterns in Property Insurance Claims: A Subgroup Scanning Approach.',c:'Ki Insurance wanted to spot unusual claim patterns early in a very large dataset, and explain them to underwriters who are not data scientists.',d:'In a UCL x Industry project I owned the anomaly scan and the storytelling.',a:['Processing 500K+ raw records, with claims described by peril, US region, syndicate, business class and placing basis','Poisson multidimensional subgroup scanning (Poisson MDSS) across 10,499 claim events','Tableau dashboards that turn unusual subgroups into plain English stories'],r:'False alerts held at 5.3% against a 5% target, and on unseen 2022 to 2024 claims, 5 of 12 quarterly windows stayed significant after correction. Examples of what it surfaced:',rl:['Convective storm claims in a single western US Census division, in the commercial open market class: about 75 times the expected level in 2024 Q3, rising to about 256 times in Q4.','A commercial open market subgroup written on a follower (not lead) basis that stayed elevated for seven quarters in a row, from 2022 Q3 to 2024 Q1.','In 2023 Q2 alone, one subgroup had 183 claims where history predicted about 10.'],r2:'Findings were presented to Lloyd\'s syndicate stakeholders as leads for underwriting and claims review, not as proof of cause.',l:[['Read the thesis (PDF)','assets/Master_Thesis_Sijia_He.pdf','file-pdf']]},
  {t:'AnyFeast food AI',c:'A food startup needed to know how big its market was and whether image recognition could power its product.',d:'Through Practera I led a team of eight across research and modelling.',a:['Market sizing with a Gartner Magic Quadrant style competitor view','Fine tuning a BLIP vision model for dish recognition'],r:'A 6% accuracy gain from fine tuning, and a market view the founders could act on.',l:[['Read the report (PDF)','assets/AnyFeast_Report.pdf','file-pdf']]},
 ];
 const QA=[
@@ -694,7 +713,7 @@ const SKILLS=[
  ['Business',['Business development','GenAI use cases','Market sizing','Valuation','Due diligence','Client presentations']],
  ['People',['Leadership','Partnerships','Networking','Stakeholder management','Cross cultural collaboration','English','Mandarin']],
 ];
-const TM=['Tech Mahindra','#experience'],WK0=['Insurance assistant','#p0'],WK1=['Master Thesis','#p1'],WK2=['AnyFeast','#p2'],EDUL=['Education','#education'],GHL=['GitHub',GH];
+const TM=['Tech Mahindra','#experience'],WK0=['Insurance assistant','#p0'],WK1=['Master Thesis: claims patterns','#p1'],WK2=['AnyFeast','#p2'],EDUL=['Education','#education'],GHL=['GitHub',GH];
 const EV={
  'LLM fine tuning':['Fine tuned Ministral 3B with QLoRA on 1,988 verified examples for UK motor insurance at Tech Mahindra.',[TM,WK0,GHL]],
  'SFT':['Supervised fine tuning on the D2000 dataset of 1,988 verified examples.',[TM,WK0]],
@@ -790,8 +809,9 @@ let busy=false;$('#qs').onclick=async e=>{const b=e.target.closest('button');if(
  last.innerHTML=q[1]+`<em>Source: ${q[2]}</em>`;trim(m);busy=false};
 const trim=m=>{while(m.children.length>4)m.firstElementChild.remove()};
 // radar
+const CLL=['Convective storm · western US','Open market · follower share'];
 const rc=$('#radar'),rx=rc.getContext('2d');let rpts=[],sweep=-1,clusters=[];
-(function(){let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<190;i++)rpts.push({a:R()*6.283,r:.15+R()*.8,f:0,c:-1});clusters=[[.8,.55],[2.6,.75],[4.5,.4]].map(([a,r],k)=>{for(let i=0;i<10;i++)rpts.push({a:a+(R()-.5)*.25,r:r+(R()-.5)*.08,f:0,c:k});return{a,r,hit:0}})})();
+(function(){let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<190;i++)rpts.push({a:R()*6.283,r:.15+R()*.8,f:0,c:-1});clusters=[[.8,.55],[3.6,.62]].map(([a,r],k)=>{for(let i=0;i<10;i++)rpts.push({a:a+(R()-.5)*.25,r:r+(R()-.5)*.08,f:0,c:k});return{a,r,hit:0}})})();
 $('#radarBtn').onclick=()=>{sweep=0;clusters.forEach(c=>c.hit=0)};
 function drawRadar(dt){const w=rc.clientWidth,h=rc.clientHeight;if(!w)return;if(rc.width!==w*2){rc.width=w*2;rc.height=h*2}rx.setTransform(2,0,0,2,0,0);rx.clearRect(0,0,w,h);
  const cx=w/2,cy=h/2+8,R=Math.min(w,h)*.42;rx.strokeStyle='rgba(197,244,239,.18)';rx.lineWidth=1;for(let k=1;k<=3;k++){rx.beginPath();rx.arc(cx,cy,R*k/3,0,7);rx.stroke()}
@@ -799,10 +819,10 @@ function drawRadar(dt){const w=rc.clientWidth,h=rc.clientHeight;if(!w)return;if(
  if(rx.createConicGradient){const g=rx.createConicGradient(ang-1.2,cx,cy);g.addColorStop(0,'rgba(85,200,197,0)');g.addColorStop(.19,'rgba(85,200,197,.28)');g.addColorStop(.191,'rgba(85,200,197,0)');rx.fillStyle=g;rx.beginPath();rx.arc(cx,cy,R,0,7);rx.fill()}
  rpts.forEach(p=>{const da=((ang-p.a)%6.283+6.283)%6.283;if(da<.08)p.f=1;p.f=Math.max(0,p.f-dt*.5);const x=cx+Math.cos(p.a)*p.r*R,y=cy+Math.sin(p.a)*p.r*R;
   rx.fillStyle=p.c>=0?`rgba(255,149,133,${.35+p.f*.65})`:`rgba(197,244,239,${.25+p.f*.6})`;rx.beginPath();rx.arc(x,y,p.c>=0?2.6:1.8,0,7);rx.fill()});
- clusters.forEach((c,k)=>{const da=((ang-c.a)%6.283+6.283)%6.283;if(da<.08)c.hit=1;if(c.hit>0){c.hit=Math.max(0,c.hit-dt*.25);const x=cx+Math.cos(c.a)*c.r*R,y=cy+Math.sin(c.a)*c.r*R,rr=14+(1-c.hit)*14;rx.strokeStyle=`rgba(255,149,133,${c.hit})`;rx.lineWidth=2;rx.beginPath();rx.arc(x,y,rr,0,7);rx.stroke();rx.fillStyle=`rgba(250,248,243,${c.hit})`;rx.font='700 11px Manrope';rx.fillText('Unusual subgroup',Math.min(x+rr+4,w-100),y+4)}})}
+ const step=Math.max(.08,dt*2.4);clusters.forEach((c,k)=>{const da=((ang-c.a)%6.283+6.283)%6.283;if(da<step)c.hit=1;if(c.hit>0){c.hit=Math.max(0,c.hit-dt*.25);const x=cx+Math.cos(c.a)*c.r*R,y=cy+Math.sin(c.a)*c.r*R,rr=14+(1-c.hit)*14;rx.strokeStyle=`rgba(255,149,133,${c.hit})`;rx.lineWidth=2;rx.beginPath();rx.arc(x,y,rr,0,7);rx.stroke();rx.fillStyle=`rgba(250,248,243,${c.hit})`;rx.font='700 11px Manrope';const lb=CLL[k],tw=rx.measureText(lb).width;rx.fillText(lb,x+rr+4+tw>w-6?Math.max(6,x-rr-4-tw):x+rr+4,y+4)}})}
 $('#foodBtn').onclick=()=>{const f=$('#food');f.classList.remove('scan','scanning');void f.offsetWidth;f.classList.add('scanning');setTimeout(()=>f.classList.add('scan'),700)};
 // case modal
-const openCase=i=>{const c=CASES[i];$('#mbody').innerHTML=`<h3>${c.t}</h3>${c.sub?`<p class="small" style="margin-top:4px">${c.sub}</p>`:''}${c.l?`<div class="plinks mlinks">${c.l.map(([t,u,ic])=>`<a href="${u}" target="_blank" rel="noopener">${icon(ic)}${t}</a>`).join('')}</div>`:''}<h4>Business challenge</h4><p>${c.c}</p><h4>My contribution</h4><p>${c.d}</p><h4>Technical approach</h4><ul>${c.a.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Results and impact</h4><p>${c.r}</p><h4>Want to know more?</h4><p>I'd love to walk you through it. <a href="mailto:${EMAIL}" style="text-decoration:underline">Email me</a> or visit <a href="${GH}" target="_blank" rel="noopener" style="text-decoration:underline">my GitHub</a>.</p>`;$('#modal').classList.add('show');$('#mclose').focus()};
+const openCase=i=>{const c=CASES[i];$('#mbody').innerHTML=`<h3>${c.t}</h3>${c.sub?`<p class="small" style="margin-top:4px">${c.sub}</p>`:''}${c.l?`<div class="plinks mlinks">${c.l.map(([t,u,ic])=>`<a href="${u}" target="_blank" rel="noopener">${icon(ic)}${t}</a>`).join('')}</div>`:''}<h4>Business challenge</h4><p>${c.c}</p><h4>My contribution</h4><p>${c.d}</p><h4>Technical approach</h4><ul>${c.a.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Results and impact</h4><p>${c.r}</p>${c.rl?`<ul>${c.rl.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.r2?`<p>${c.r2}</p>`:''}<h4>Want to know more?</h4><p>I'd love to walk you through it. <a href="mailto:${EMAIL}" style="text-decoration:underline">Email me</a> or visit <a href="${GH}" target="_blank" rel="noopener" style="text-decoration:underline">my GitHub</a>.</p>`;$('#modal').classList.add('show');$('#mclose').focus()};
 $$('[data-case]').forEach(b=>b.onclick=()=>openCase(+b.dataset.case));
 const closeModal=()=>$('#modal').classList.remove('show','small');$('#mclose').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#panel').classList.remove('show')}});
 $$('.obj').forEach(o=>o.onclick=e=>{if(e.target.closest('a'))return;o.classList.toggle('flip')});
@@ -823,10 +843,10 @@ function neckBubbles(){const n=$('#neck');if(!n)return;const r=n.getBoundingClie
 $('#bottle').onclick=openBottle;$('#bottle').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBottle()}};
 // hidden treasures
 const TRE=[
- ['shell','A seashell','Fun fact: I\'m an ENFP, The Campaigner, so I recharge by meeting new people.'],
- ['star','A starfish','A line I live by: "Every wonderful partnership starts with a conversation."'],
+ ['shell','A seashell','My favourite song: <b>P.XyZ</b> by LUHAN. Press play and keep exploring, it will follow you down.'],
+ ['star','A starfish','My life motto: "All things work together for Good."'],
  ['pearl','A pearl','A personal achievement: First Class Honours at LSE, top 3 in my cohort, while leading external relations for the LSE China Development Society.'],
- ['key','A golden key','You unlocked a photo I don\'t show everyone.'],
+ ['key','A golden key','You unlocked a photo from my childhood. Little me, already off exploring.'],
  ['letter','A sealed letter','A secret message: if you found this, you\'re exactly the kind of curious person I love working with. Say hi and tell me you found the letter.'],
 ];
 const TSVG={
@@ -836,10 +856,13 @@ const TSVG={
  key:'<svg viewBox="0 0 64 64"><circle cx="20" cy="32" r="12" fill="none" stroke="#E8BE5A" stroke-width="6"/><path d="M31 32h28M50 32v9M57 32v7" stroke="#E8BE5A" stroke-width="6" stroke-linecap="round"/></svg>',
  letter:'<svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="36" rx="4" fill="#fbf3df"/><path d="M8 16l24 18 24-18" fill="none" stroke="#c9b8a0" stroke-width="3"/><circle cx="32" cy="36" r="7" fill="#D9574A"/></svg>',
 };
+const SONG='https://open.spotify.com/track/7iofz2M4LYGC53b37IlBeX';
+const openSong=()=>{let d=$('#songDock');if(!d){d=document.createElement('div');d.id='songDock';d.className='glass';d.innerHTML=`<div class="sdHd"><span>Now playing my favourite song</span><button class="x" aria-label="Close music player">${icon('x')}</button></div><iframe title="P.XyZ by LUHAN on Spotify" src="https://open.spotify.com/embed/track/7iofz2M4LYGC53b37IlBeX?utm_source=generator" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;document.body.appendChild(d);d.querySelector('.x').onclick=()=>d.remove()}requestAnimationFrame(()=>d.classList.add('show'))};
 const got=new Set();
 $$('.tre').forEach(b=>{const k=b.dataset.t;b.innerHTML=TSVG[k];b.onclick=()=>{const T=TRE.find(x=>x[0]===k);got.add(k);b.classList.add('found');
- $('#mbody').innerHTML=`<div class="treHead">${TSVG[k]}<div><small>Hidden treasure ${got.size} of 5</small><h3>${T[1]}</h3></div></div><p class="treText">${T[2]}</p>${k==='key'?'<img class="treImg" src="assets/portrait2.jpg" alt="Sijia, smiling">':''}<div class="treRow">${TRE.map(x=>`<span class="${got.has(x[0])?'on':''}">${TSVG[x[0]]}</span>`).join('')}</div>`;
+ $('#mbody').innerHTML=`<div class="treHead">${TSVG[k]}<div><small>Hidden treasure ${got.size} of 5</small><h3>${T[1]}</h3></div></div><p class="treText">${T[2]}</p>${k==='key'?'<img class="treImg" src="assets/childhood.jpg" alt="Sijia as a little girl, walking in a park">':''}${k==='shell'?`<div class="songBtns"><button class="btn" id="songPlay">${icon('play')}Play while you explore</button><a class="btn ghost" href="${SONG}" target="_blank" rel="noopener">Open in Spotify</a></div>`:''}<div class="treRow">${TRE.map(x=>`<span class="${got.has(x[0])?'on':''}">${TSVG[x[0]]}</span>`).join('')}</div>`;
  $('#modal').classList.add('show','small');$('#mclose').focus();
+ if(k==='shell')$('#songPlay').onclick=()=>{openSong();closeModal()};
  if(got.size===5)setTimeout(()=>{closeModal();buddyCelebrate('You\'ve discovered all my hidden treasures! You\'re officially an ocean explorer. 🫧');},2600)}});
 // companion
 const buddy=$('#buddy'),panel=$('#panel'),chat=$('#chat'),opts=$('#opts'),tip=$('#tip');
