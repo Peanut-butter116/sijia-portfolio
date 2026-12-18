@@ -1,7 +1,9 @@
 # Scarlett He · personal website
 
-Live demo: https://peanut-butter116.github.io/sijia-portfolio/
+Live site: https://peanut-butter116.github.io/sijia-portfolio/
 
-A static one page site with a WebGL sunlit water background, 3D tilt cards and scroll effects. Plain HTML, CSS and JavaScript, served by GitHub Pages from `main`.
+"Dive into Scarlett's World": a one page portfolio styled as a dive through sunlit ocean water, from the surface down to the deep and back up to a sunset. It has a WebGL water background, canvas marine life that reacts to the cursor, flip cards, project previews, a depth gauge and a small companion, Mini Scarlett.
 
-The stand-in font is Archivo (SIL Open Font License). The planned final font is Seabass Variable via Adobe Fonts.
+Plain HTML, CSS and JavaScript in `index.html`, with images in `assets/`. Fonts are Playfair Display, Manrope and Caveat from Google Fonts. GitHub Pages serves the `gh-pages` branch, which mirrors `main`.
+
+A reduce motion button in the menu (and the system reduced motion setting) pauses the animation.
