@@ -215,7 +215,10 @@ body.night .sig:hover b,body.night #hero .aka b:hover{background-image:linear-gr
 #songDock.show{opacity:1;transform:none}
 #songDock .sdHd{display:flex;align-items:center;justify-content:space-between;font-family:var(--hand);font-size:20px;font-weight:700;padding:0 4px 6px;color:var(--ocean)}
 #songDock .x{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ocean);color:var(--pearl)}#songDock .x .i{width:14px;height:14px}
-#songDock iframe{display:block;border-radius:12px;border:0}
+#songDock iframe{display:block;border-radius:12px;border:0;aspect-ratio:16/9;height:auto}
+#songDock .sdLinks{display:flex;justify-content:space-between;gap:10px;padding:6px 4px 2px;font-size:12px;font-weight:700}
+#songDock .sdLinks a{color:var(--ocean);text-decoration:underline}
+body.night #songDock .sdLinks a{color:var(--pearl)}
 body.night #songDock .sdHd{color:var(--pearl)}
 .plinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .plinks a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:9999px;border:1px solid rgba(255,255,255,.35);font-size:14px;font-weight:700;transition:background .3s,transform .5s var(--ease)}
@@ -863,7 +866,7 @@ const TSVG={
  letter:'<svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="36" rx="4" fill="#fbf3df"/><path d="M8 16l24 18 24-18" fill="none" stroke="#c9b8a0" stroke-width="3"/><circle cx="32" cy="36" r="7" fill="#D9574A"/></svg>',
 };
 const SONG='https://open.spotify.com/track/7iofz2M4LYGC53b37IlBeX';
-const openSong=()=>{let d=$('#songDock');if(!d){d=document.createElement('div');d.id='songDock';d.className='glass';d.innerHTML=`<div class="sdHd"><span>Now playing my favourite song</span><button class="x" aria-label="Close music player">${icon('x')}</button></div><iframe title="P.XyZ by LUHAN on Spotify" src="https://open.spotify.com/embed/track/7iofz2M4LYGC53b37IlBeX?utm_source=generator" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;document.body.appendChild(d);d.querySelector('.x').onclick=()=>d.remove()}requestAnimationFrame(()=>d.classList.add('show'))};
+const openSong=()=>{let d=$('#songDock');if(!d){d=document.createElement('div');d.id='songDock';d.className='glass';d.innerHTML=`<div class="sdHd"><span>Now playing my favourite song</span><button class="x" aria-label="Close music player">${icon('x')}</button></div><iframe title="P.XyZ by LUHAN on YouTube" src="https://www.youtube-nocookie.com/embed/6dWlW80FviU?autoplay=1&playsinline=1&rel=0" width="100%" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="sdLinks"><a href="https://www.youtube.com/watch?v=6dWlW80FviU" target="_blank" rel="noopener">Watch on YouTube</a><a href="${SONG}" target="_blank" rel="noopener">Open in Spotify</a></div>`;document.body.appendChild(d);d.querySelector('.x').onclick=()=>d.remove()}requestAnimationFrame(()=>d.classList.add('show'))};
 const got=new Set();
 $$('.tre').forEach(b=>{const k=b.dataset.t;b.innerHTML=TSVG[k];b.onclick=()=>{const T=TRE.find(x=>x[0]===k);got.add(k);b.classList.add('found');
  $('#mbody').innerHTML=`<div class="treHead">${TSVG[k]}<div><small>Hidden treasure ${got.size} of 5</small><h3>${T[1]}</h3></div></div><p class="treText">${T[2]}</p>${k==='key'?'<img class="treImg" src="assets/childhood.jpg" alt="Sijia as a little girl, walking in a park">':''}${k==='shell'?`<div class="songBtns"><button class="btn" id="songPlay">${icon('play')}Play while you explore</button><a class="btn ghost" href="${SONG}" target="_blank" rel="noopener">Open in Spotify</a></div>`:''}<div class="treRow">${TRE.map(x=>`<span class="${got.has(x[0])?'on':''}">${TSVG[x[0]]}</span>`).join('')}</div>`;
