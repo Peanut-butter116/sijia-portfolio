@@ -400,13 +400,10 @@ footer{padding:24px 0 40px;text-align:center;font-size:14px;font-weight:600;colo
 #modal .treHead h3{font-size:30px}
 .treText{margin-top:16px!important;font-size:17px}
 .treImg{display:block;width:100%;max-height:360px;object-fit:cover;object-position:50% 40%;border-radius:16px;margin-top:16px}
-.tre.mus{left:50%;bottom:28px;width:60px;height:60px;margin-left:-30px;opacity:1;animation:musGlow 2.8s ease-in-out infinite}
-.tre.mus::after{content:'tap the shell for my favourite song ♪';position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;white-space:nowrap;font-family:var(--hand);font-size:22px;font-weight:700;color:var(--ocean);pointer-events:none}
-body.night .tre.mus::after{color:var(--champ)}
-.tre.mus.found{opacity:.9;animation:musGlow 2.8s ease-in-out infinite}
-.tre.mus:hover{transform:scale(1.15) rotate(-8deg)}
-@keyframes musGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(244,215,149,.6));transform:translateY(0)}50%{filter:drop-shadow(0 0 18px rgba(244,215,149,1));transform:translateY(-6px)}}
-#about{padding-bottom:max(var(--about-pb,0px),140px)}
+.tre.inl,.stackHint .tre.inl{position:relative;display:inline-block;flex:none;margin-left:4px;width:40px;height:40px;min-height:0;padding:4px;background:none;color:inherit;border-radius:50%}
+.tre.hid{left:9%;bottom:6px;width:26px;height:26px;padding:2px;opacity:.28;animation:twkS 9s ease-in-out infinite}
+.tre.hid:hover,.tre.hid:focus-visible{opacity:1}
+@keyframes twkS{0%,94%,100%{filter:none}97%{filter:drop-shadow(0 0 8px rgba(244,215,149,.9))}}
 .treRow{display:flex;gap:10px;justify-content:center;margin-top:20px}
 .treRow span{width:34px;height:34px;opacity:.2;filter:grayscale(1)}.treRow span.on{opacity:1;filter:none}
 .treRow svg{width:100%;height:100%}
@@ -471,7 +468,9 @@ body.night .socials a:hover,body.night .socials button:hover{background:rgba(250
  #gauge button span,#gauge .read,#gauge .diver{display:none}
  .tre{top:56px!important;bottom:auto!important}
  .tre.m{left:50%!important}.tre.l{left:12px!important;right:auto!important}
- .tre.mus{top:auto!important;bottom:18px!important;left:50%!important}
+ .tre.c{left:auto!important;right:60px!important}
+ .tre.hid{top:auto!important;bottom:-90px!important;left:16%!important}
+ .tre.inl{top:auto!important;left:auto!important;right:auto!important}
  .letter{padding:28px 24px 22px}.letter p{font-size:24px}
  #contact{padding-bottom:96px;padding-top:88px}
  #contact h2{font-size:38px}
@@ -533,7 +532,7 @@ body.calm .reveal{transition-duration:.3s}
 
 <section id="about">
  <div class="wrap">
-  <div class="reveal"><div class="stack" id="stack"></div><div class="stackHint">swipe through my snapshots <button id="nextSnap">Next</button></div></div>
+  <div class="reveal"><div class="stack" id="stack"></div><div class="stackHint">swipe through my snapshots <button id="nextSnap">Next</button><button class="tre inl" data-t="shell" aria-label="A hidden seashell"></button></div></div>
   <div class="reveal">
    <h2>Hello, I'm <span class="serif">Sijia</span></h2>
    <p class="lead">You can also call me <b class="nick">Scarlett</b>. I'm happiest where AI meets people and business: understanding what a model can really do, then turning it into value a client can feel. I've studied and worked across London and Shanghai, and I love bringing people from different worlds together.</p>
@@ -541,7 +540,6 @@ body.calm .reveal{transition-duration:.3s}
    <p class="lead2">Beyond work I led corporate relations for the PwC LEAP programme at LSE (100+ students) and external relations for the LSE China Development Society (10+ partners).</p>
   </div>
  </div>
- <button class="tre mus" data-t="shell" aria-label="A seashell: tap to play my favourite song"></button>
 </section>
 
 <section id="education" class="deep">
@@ -558,7 +556,7 @@ body.calm .reveal{transition-duration:.3s}
   <p class="lead reveal">Each bubble is a stop on my route. Open a card for the challenge, what I did and the outcome.</p>
   <div class="timeline" id="timeline"><svg id="route"><path id="routeBg" fill="none" stroke="rgba(250,248,243,.25)" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/><path id="routeFg" fill="none" stroke="#F4D795" stroke-width="3" stroke-linecap="round"/></svg></div>
  </div>
- <button class="tre l" data-t="star" style="left:3%;top:42%" aria-label="A hidden starfish"></button>
+ <button class="tre c" data-t="star" style="left:72%;top:110px" aria-label="A hidden starfish"></button>
 </section>
 
 <section id="projects" class="deep">
@@ -580,7 +578,7 @@ body.calm .reveal{transition-duration:.3s}
    </article>
   </div>
  </div>
- <button class="tre l" data-t="pearl" style="left:3%;top:150px" aria-label="A hidden pearl"></button>
+ <button class="tre c" data-t="pearl" style="left:76%;top:140px" aria-label="A hidden pearl"></button>
 </section>
 
 <section id="skills" class="deep">
@@ -590,7 +588,7 @@ body.calm .reveal{transition-duration:.3s}
   <div class="skillCols" id="skillCols"></div>
   <div id="evidence" class="reveal"><div><h3>Every skill has a story</h3><p>Pick a skill above and I'll show you the project or role behind it.</p></div><div class="go"></div></div>
  </div>
- <button class="tre l" data-t="key" style="left:3%;bottom:48px" aria-label="A hidden golden key"></button>
+ <button class="tre m" data-t="key" style="left:62%;bottom:40px" aria-label="A hidden golden key"></button>
 </section>
 
 <section id="interests" class="deep">
@@ -599,7 +597,6 @@ body.calm .reveal{transition-duration:.3s}
   <p class="lead reveal">The things that make me, me. Tap an object to open it.</p>
   <div class="objs" id="objs"></div>
  </div>
- <button class="tre m" data-t="letter" style="left:50%;bottom:70px;margin-left:-20px" aria-label="A hidden letter"></button>
 </section>
 
 <section id="contact">
@@ -631,6 +628,7 @@ body.calm .reveal{transition-duration:.3s}
     </g></g>
     <g mask="url(#fadeX)"><g id="waves"><path d="M0 150Q21 144 42 150T85 150T127 150T170 150T212 150T255 150T297 150T340 150T382 150T425 150V230H0Z" fill="url(#seaG)"/><path d="M0 150Q21 144 42 150T85 150T127 150T170 150T212 150T255 150T297 150T340 150T382 150T425 150" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/><path d="M60 162h30M190 166h40M120 172h18" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-linecap="round"/></g></g>
    </svg>
+   <button class="tre hid" data-t="letter" aria-label="A hidden letter"></button>
    <p class="tapBottle">a message in a bottle · tap to open</p>
   </div>
  </div>
