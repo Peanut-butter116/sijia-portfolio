@@ -503,7 +503,7 @@ body.calm .reveal{transition-duration:.3s}
 <nav id="nav" class="glass">
  <a class="logo" href="#hero">Sijia He</a>
  <div class="links"><span class="ul"></span><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Work</a><a href="#skills">Skills</a><a href="#interests">Life</a></div>
- <button class="tog" id="calm" aria-label="Reduce motion"></button><button class="tog" id="tog" aria-label="Switch between day and night ocean"></button>
+ <button class="tog" id="tog" aria-label="Switch between day and night ocean"></button>
  <a class="cta" href="#contact">Let's talk</a>
 </nav>
 
@@ -782,7 +782,7 @@ const PEARLS=[[.035,.9,15],[.6,.92,22],[.93,.17,13],[.47,.97,9],[.545,.56,12],[.
 
 /* ---------- interactions ---------- */
 const toast=(t,ms=3200)=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),ms)};
-const setCalm=c=>{document.body.classList.toggle('calm',c);$('#calm').innerHTML=icon(c?'play':'pause');$('#calm').setAttribute('aria-pressed',c);$('#calm').title=c?'Turn motion back on':'Reduce motion'};setCalm(REDUCED);$('#calm').onclick=()=>setCalm(!document.body.classList.contains('calm'));
+if(REDUCED)document.body.classList.add('calm');
 const setNight=n=>{S.night=n;document.body.classList.toggle('night',n);$('#tog').innerHTML=icon(n?'sun':'moon');$('#tog').setAttribute('aria-pressed',n)};
 setNight(document.documentElement.dataset.theme==='dark');
 $('#tog').onclick=()=>setNight(!S.night);
