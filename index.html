@@ -810,6 +810,9 @@ body.night #songDock .mn{background:rgba(250,248,243,.15);color:var(--pearl)}
 #songDock.min .sdLinks{display:none}
 body.calm #songDock .sdMini .i{animation:none}
 @media (prefers-reduced-motion:reduce){#songDock .sdMini .i{animation:none}}
+.treText .treSub{display:block;font-family:var(--hand);font-size:24px;line-height:1.2;color:var(--coral);margin-bottom:10px}
+.treText .treP{display:block}
+.treText .treP+.treP{margin-top:10px}
 </style>
 </head>
 <body>
@@ -1167,7 +1170,7 @@ $('#bottle').onclick=openBottle;$('#bottle').onkeydown=e=>{if(e.key==='Enter'||e
 const TRE=[
  ['shell','A seashell','My favourite song: <b>P.XyZ</b> by LUHAN. Press play and keep exploring, it will follow you down.'],
  ['star','A starfish','My life motto: "All things work together for Good."'],
- ['pearl','Scarlett’s Mini Arcade','Three little games.'],
+ ['pearl','A pearl','<span class="treSub">Famous last words before it’s suddenly 2 am: One More Round?</span><span class="treP">For me, gaming is a way to switch off, bring people together and embrace a little chaos. I love the thrill of figuring things out, the laughter when everything goes wrong and the occasional friendly rivalry.</span><span class="treP">So I built a little arcade of my own. Fancy a round?</span>'],
  ['key','A golden key','You unlocked a photo from my childhood. Little me, already off exploring.'],
  ['letter','A sealed letter','A secret message: if you found this, you\'re exactly the kind of curious person I love working with. Say hi and tell me you found the letter.'],
 ];
@@ -1180,12 +1183,13 @@ const TSVG={
 };
 const SONG='https://open.spotify.com/track/7iofz2M4LYGC53b37IlBeX';
 const openSong=()=>{let d=$('#songDock');if(!d){d=document.createElement('div');d.id='songDock';d.className='glass';d.innerHTML=`<div class="sdHd"><span class="sdT">Now playing my favourite song</span><span class="sdMini">${icon('music-notes')}P.XyZ · LUHAN</span><span class="sdBtns"><button class="mn" aria-label="Minimise music player" aria-expanded="true">${icon('minus')}</button><button class="x" aria-label="Close music player">${icon('x')}</button></span></div><iframe title="P.XyZ by LUHAN on YouTube" src="https://www.youtube-nocookie.com/embed/6dWlW80FviU?autoplay=1&playsinline=1&rel=0" width="100%" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="sdLinks"><a href="https://www.youtube.com/watch?v=6dWlW80FviU" target="_blank" rel="noopener">Watch on YouTube</a><a href="${SONG}" target="_blank" rel="noopener">Open in Spotify</a></div>`;document.body.appendChild(d);d.querySelector('.x').onclick=()=>d.remove();const mn=d.querySelector('.mn');const setMin=m=>{d.classList.toggle('min',m);mn.setAttribute('aria-label',m?'Expand music player':'Minimise music player');mn.setAttribute('aria-expanded',String(!m));mn.innerHTML=icon(m?'arrows-out-simple':'minus')};mn.onclick=e=>{e.stopPropagation();setMin(!d.classList.contains('min'))};d.querySelector('.sdMini').onclick=()=>setMin(false)}else d.classList.remove('min');requestAnimationFrame(()=>d.classList.add('show'))};
-const got=new Set();
-$$('.tre').forEach(b=>{const k=b.dataset.t;b.innerHTML=TSVG[k];b.onclick=()=>{if(k==='pearl'){got.add(k);b.classList.add('found');if(got.size===5)window.__arcadeCelebrateLater();window.__openArcade(b);return}const T=TRE.find(x=>x[0]===k);got.add(k);b.classList.add('found');
- $('#mbody').innerHTML=`<div class="treHead">${TSVG[k]}<div><small>Hidden treasure ${got.size} of 5</small><h3>${T[1]}</h3></div></div><p class="treText">${T[2]}</p>${k==='key'?'<img class="treImg" src="assets/childhood.jpg" alt="Sijia as a little girl, walking in a park">':''}${k==='shell'?`<div class="songBtns"><button class="btn" id="songPlay">${icon('play')}Play while you explore</button><a class="btn ghost" href="${SONG}" target="_blank" rel="noopener">Open in Spotify</a></div>`:''}<div class="treRow">${TRE.map(x=>`<span class="${got.has(x[0])?'on':''}">${TSVG[x[0]]}</span>`).join('')}</div>`;
+const got=new Set();let arcGoing=false;
+$$('.tre').forEach(b=>{const k=b.dataset.t;b.innerHTML=TSVG[k];b.onclick=()=>{const T=TRE.find(x=>x[0]===k);got.add(k);b.classList.add('found');
+ $('#mbody').innerHTML=`<div class="treHead">${TSVG[k]}<div><small>Hidden treasure ${got.size} of 5</small><h3>${T[1]}</h3></div></div><p class="treText">${T[2]}</p>${k==='key'?'<img class="treImg" src="assets/childhood.jpg" alt="Sijia as a little girl, walking in a park">':''}${k==='pearl'?`<div class="songBtns"><button class="btn" id="arcGo">${icon('game-controller')}Come play with me</button></div>`:''}${k==='shell'?`<div class="songBtns"><button class="btn" id="songPlay">${icon('play')}Play while you explore</button><a class="btn ghost" href="${SONG}" target="_blank" rel="noopener">Open in Spotify</a></div>`:''}<div class="treRow">${TRE.map(x=>`<span class="${got.has(x[0])?'on':''}">${TSVG[x[0]]}</span>`).join('')}</div>`;
  $('#modal').classList.add('show','small');$('#mclose').focus();
  if(k==='shell')$('#songPlay').onclick=()=>{openSong();closeModal()};
- if(got.size===5)setTimeout(()=>{closeModal();buddyCelebrate('You\'ve discovered all my hidden treasures! You\'re officially an ocean explorer. 🫧');},2600)}});
+ if(k==='pearl')$('#arcGo').onclick=()=>{arcGoing=true;closeModal();window.__openArcade(b)};
+ if(got.size===5)setTimeout(()=>{if(arcGoing){window.__arcadeCelebrateLater();return}closeModal();buddyCelebrate('You\'ve discovered all my hidden treasures! You\'re officially an ocean explorer. 🫧');},2600)}});
 {const OA=$('.objArc'),fr=OA.querySelector('.front'),bk=OA.querySelector('.back'),wh=OA.querySelector('.gWhat'),op=OA.querySelector('.gOpts');
  const flip=on=>{OA.classList.toggle('flip',on);bk.inert=!on;fr.inert=on;if(!on){wh.hidden=true;op.hidden=false;fr.focus({preventScroll:true})}else OA.querySelector('.gOpt').focus({preventScroll:true})};
  fr.onclick=()=>flip(true);OA.querySelector('.gBack').onclick=()=>flip(false);
@@ -1656,7 +1660,7 @@ const quizResult=k=>{const r=RES[k];partial=false;AS.done.q=true;AS.qRes=k;AS.qS
   <div class="pKw">${r.kw.map(w=>`<span>${w}</span>`).join('')}</div>
   <p class="pQuote">${esc(r.quote)}</p><p>${esc(r.line)}</p>
   <div class="pCommon"><b>Something we have in common</b>${esc(r.common)}</div><span class="fun">Just for fun · your companion is the ${r.pet}</span></div>
- <div class="aRow"><button class="aBtn" id="pSave">${icon('download-simple')}Save my card</button><button class="aBtn ghost" data-a="go" data-to="${r.to}">${r.b}${icon('arrow-up-right')}</button><button class="aBtn ghost" data-a="quiz">${icon('arrow-counter-clockwise')}Play again</button></div>
+ <div class="aRow"><button class="aBtn" data-a="lobby">${icon('arrow-left')}Back to arcade</button><button class="aBtn ghost" id="pSave">${icon('download-simple')}Save my card</button><button class="aBtn ghost" data-a="quiz">${icon('arrow-counter-clockwise')}Play again</button></div>
  <div id="pShot"></div>
  ${doneHelper(r.mj,'One pearl collected. Two more games to go.')}</div>`,'#qr');
  afterRender();if(!AB.querySelector('.party'))sparkle(AB.querySelector('.pCard'),12);
